@@ -1,0 +1,31 @@
+MIT License
+
+Copyright (c) 2026 Fourthbranch (VALENCE gallery template)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+This license covers the gallery's own code and the sample images. It does not
+cover the artworks, films or text you add: those belong to their creators, and
+you are responsible for having permission to show them.
+
+Third-party software included in vendor/ keeps its own license:
+  - A-Frame (vendor/aframe-v1.8.0.min.js): MIT, see vendor/AFRAME-LICENSE.txt
+  - three.js and its post-processing add-ons (inside A-Frame, and
+    vendor/postfx.bundle.js): MIT, see vendor/THREE-LICENSE.txt

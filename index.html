@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A virtual art exhibition. Walk the gallery, watch the films, and support the creators." />
+  <title>My Gallery: A Virtual Exhibition</title>
+
+  <!-- STALE-PAGE GUARD. Some servers let browsers keep index.html for months, so a visitor can be stuck on an old copy
+       of the page after you upload an update. This asks the server for the current version number (version.txt, which
+       update-version.sh writes) and, if this copy is older, reloads once with a fresh address. The number below is
+       updated by update-version.sh; don't edit it by hand. -->
+  <meta name="valence-version" content="202611281026" />
+  <script>
+    (function () {
+      try {
+        var mine = document.querySelector('meta[name="valence-version"]').content;
+        fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (t) {
+            t = (t || '').trim();
+            if (!/^[0-9]{8,14}$/.test(t) || t === mine) return;
+            var key = 'valence-refreshed', seen = ''; try { seen = sessionStorage.getItem(key) || ''; } catch (e) {}
+            if (seen === t) return;                       // already tried once for this version: never loop
+            try { sessionStorage.setItem(key, t); } catch (e) {}
+            var q = new URLSearchParams(location.search); q.set('v', t);
+            location.replace(location.pathname + '?' + q.toString() + location.hash);
+          })
+          .catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tab icon -->
+  <link rel="icon" href="./favicon.ico" sizes="48x48" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0d14" />
+
+  <!-- Link preview (X, Discord, iMessage, Slack...). These need full web addresses: replace YOUR-WEBSITE.com with where the gallery lives. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="My Gallery" />
+  <meta property="og:title" content="My Gallery: A Virtual Exhibition" />
+  <meta property="og:description" content="Walk the gallery, watch the films, and support the creators. Watch freely." />
+  <meta property="og:url" content="https://YOUR-WEBSITE.com/" />
+  <meta property="og:image" content="https://YOUR-WEBSITE.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The domed rotunda of the gallery, with films and artworks on its walls." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My Gallery: A Virtual Exhibition" />
+  <meta name="twitter:description" content="Walk the gallery, watch the films, and support the creators. Watch freely." />
+  <meta name="twitter:image" content="https://YOUR-WEBSITE.com/og-image.jpg" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=202611281026" />
+  <!-- A-Frame 1.8.0 now lives inside this project (vendor/), so the gallery does not
+       depend on anyone else's server to open. room.js draws the architecture. -->
+  <script defer src="./loader.js?v=202611281026"></script>
+  <script defer src="./vendor/aframe-v1.8.0.min.js"></script>
+  <script defer src="./site.js?v=202611281026"></script>
+  <script defer src="./data/exhibition.js?v=202611281026"></script>
+  <script defer src="./room.js?v=202611281026"></script>
+  <script defer src="./qr.js?v=202611281026"></script>
+  <script defer src="./placards.js?v=202611281026"></script>
+  <script defer src="./statement.js?v=202611281026"></script>
+  <script defer src="./rotunda.js?v=202611281026"></script>
+  <script defer src="./gallery.js?v=202611281026"></script>
+  <script defer src="./vendor/postfx.bundle.js?v=202611281026"></script>
+  <script defer src="./fx.js?v=202611281026"></script>
+</head>
+<body>
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading the gallery">
+    <div class="loader-glow"></div>
+    <div class="loader-inner">
+      <span class="eyebrow" data-site="eyebrow">YOUR NAME</span>
+      <div class="loader-title"><span data-site="name">MY GALLERY</span><span class="gold-dot">.</span></div>
+      <div class="loader-floor" aria-hidden="true"><span data-site="name">MY GALLERY</span>.</div>
+      <div class="loader-bar"><span></span></div>
+      <p class="loader-msg">Building the hall…</p>
+      <p class="loader-slow">Still loading. Large rooms take a moment on slower connections.</p>
+    </div>
+    <p class="loader-tag" data-site="tagline">WATCH FREELY. SUPPORT THE CREATORS.</p>
+  </div>
+  <noscript><style>#loader{display:none}</style></noscript>
+  <header class="site-header">
+    <div class="identity">
+      <span class="eyebrow" data-site="eyebrow">YOUR NAME</span>
+      <h1><span data-site="name">MY GALLERY</span><span class="gold-dot">.</span></h1>
+    </div>
+    <span class="prototype-label" data-site="exhibitionLabel">EXHIBITION 01 · TITLE</span>
+  </header>
+
+  <aside class="instruction" aria-label="Gallery controls">
+    <strong>Explore the room</strong>
+    <span>Click and drag to look around.</span>
+    <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk.</span>
+    <span>Click an artwork or its placard.</span>
+  </aside>
+
+  <main id="gallery">
+    <a-scene embedded
+             valence-fx
+             renderer="antialias: true; toneMapping: ACESFilmic; exposure: 1"
+             fog="type: exponential; color: #e4d3b4; density: 0.008"
+             background="color: #d7cdb8"
+             vr-mode-ui="enabled: true">
+      <!-- THE BUILDING. room.js draws the floor, walls, arches, curved apse,
+           skylights, bronze details and benches. Dimensions live at the top of room.js. -->
+      <a-entity valence-room></a-entity>
+      <a-entity valence-shafts></a-entity>
+      <a-entity valence-dapple></a-entity>
+
+      <!-- LIGHTING
+           1. Sun: daylight that falls through the skylight slot and oculus and lands on the floor and walls.
+           2. Soft fill: keeps shadows from going black, warm above and dark bronze below.
+           3. Each artwork also gets its own spotlight (see art-frame). -->
+      <a-entity id="sun-target" position="0 0 -2"></a-entity>
+      <a-entity id="sun" position="16.92 30.77 18.51"
+                light="type: directional; color: #ffe2b0; intensity: 5.5; target: #sun-target;
+                       castShadow: true; shadowMapWidth: 4096; shadowMapHeight: 4096;
+                       shadowCameraLeft: -40; shadowCameraRight: 40; shadowCameraTop: 40; shadowCameraBottom: -40;
+                       shadowCameraNear: 1; shadowCameraFar: 110; shadowBias: -0.0002"></a-entity>
+      <a-entity light="type: hemisphere; color: #fff0d8; groundColor: #6a5642; intensity: 0.45"></a-entity>
+
+      <!-- ARTWORKS
+           gallery.js reads data/exhibition.js and hangs each work here, inside a frame with
+           a bronze border, warm halo, spotlight and museum label. To change the exhibition,
+           edit data/exhibition.js, not this file. -->
+      <a-entity id="exhibition" exhibition-builder></a-entity>
+
+      <!-- EXHIBITION STATEMENT: the wall-text panel on the left wall, in the short bay just before the arch into the rotunda (words are in data/exhibition.js) -->
+      <a-entity statement-panel position="-5.96 2.4 -4.0" rotation="0 90 0"></a-entity>
+
+      <!-- INSCRIPTIONS drawn onto the stone -->
+      <a-entity id="apse-inscription" position="0 6.25 -13.62" canvas-text="lines: MY GALLERY; sizes: 130; width: 4.2; height: 0.9; color: #7a5a35; tracking: 0.45"></a-entity>
+
+      <!-- THE VISITOR. Starts near the entrance, eye height 1.6 m, looking down the room.
+           room-bounds keeps them inside the walls. -->
+      <a-entity id="viewer" camera="active: true; near: 0.1; far: 700" position="0 1.6 17.4"
+                wasd-controls="acceleration: 28"
+                room-bounds
+                cursor="rayOrigin: mouse"
+                raycaster="objects: .clickable; far: 30">
+      </a-entity>
+    </a-scene>
+  </main>
+
+  <!-- Credit: please keep this small link (see LICENSE and SETUP.md). -->
+  <div class="bottom-bar"><a class="credit" href="https://fourthbranch.io" target="_blank" rel="noopener">Built with VALENCE · Fourthbranch</a> <span aria-hidden="true" class="sep">·</span> <span data-site="tagline">WATCH FREELY. SUPPORT THE CREATORS.</span></div>
+
+  <!-- Accessible website panel for exhibit details. Future phase: 3D placards inside VR. -->
+  <section id="detail-panel" class="detail-panel" aria-labelledby="detail-title" role="dialog" aria-modal="false" hidden>
+    <button id="close-panel" class="close-button" type="button" aria-label="Close artwork information">×</button>
+    <span id="detail-kicker" class="eyebrow">EXHIBIT 01</span>
+    <h2 id="detail-title">Artwork title</h2>
+    <p class="creator-line">Created by <strong id="detail-creator">Creator</strong></p>
+    <p id="detail-medium" class="medium-line"></p>
+    <p id="detail-description"></p>
+    <p class="support-copy">Watch freely. Support its creator if the work speaks to you.</p>
+    <a id="support-link" class="support-link" target="_blank" rel="noopener noreferrer" hidden>Support the creator ↗</a>
+    <div id="extra-links" class="extra-links"></div>
+    <p id="support-notice" class="support-notice">Support link coming soon.</p>
+  </section>
+
+  <script defer src="./player.js?v=202611281026"></script>
+  <script defer src="./app.js?v=202611281026"></script>
+  <script defer src="./controls.js?v=202611281026"></script>
+  <script defer src="./fullscreen-ui.js?v=202611281026"></script>
+  <script defer src="./daynight.js?v=202611281026"></script>
+</body>
+</html>
