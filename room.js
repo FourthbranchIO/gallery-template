@@ -1507,8 +1507,11 @@
      ====================================================================== */
   AFRAME.registerComponent('room-bounds', {
     schema: { margin: { default: 0.7 } },
-    tick: function () {
-      const p = this.el.object3D.position, m = this.data.margin;
+    tick: function () { ROOM.clampToWalkable(this.el.object3D.position, this.data.margin); },
+  });
+  // The wall rule, shared with the headset walking (vr.js): pushes position p back inside the walkable space.
+  ROOM.clampToWalkable = function (p, m) {
+    {
       if (ROOM.extraWalkable && ROOM.extraWalkable(p, m)) return; // inside a passage or the rotunda
       const xMax = ROOM.halfWidth - m;
       if (p.x > xMax) p.x = xMax;
@@ -1519,6 +1522,6 @@
         const dz = p.z - ROOM.zApseStart, dist = Math.hypot(p.x, dz), max = ROOM.halfWidth - m;
         if (dist > max) { p.x *= max / dist; p.z = ROOM.zApseStart + dz * max / dist; }
       }
-    },
-  });
+    }
+  };
 })();

@@ -10,7 +10,7 @@
        of the page after you upload an update. This asks the server for the current version number (version.txt, which
        update-version.sh writes) and, if this copy is older, reloads once with a fresh address. The number below is
        updated by update-version.sh; don't edit it by hand. -->
-  <meta name="valence-version" content="202611281026" />
+  <meta name="valence-version" content="202611291458" />
   <script>
     (function () {
       try {
@@ -52,21 +52,21 @@
   <meta name="twitter:description" content="Walk the gallery, watch the films, and support the creators. Watch freely." />
   <meta name="twitter:image" content="https://YOUR-WEBSITE.com/og-image.jpg" />
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./styles.css?v=202611281026" />
+  <link rel="stylesheet" href="./styles.css?v=202611291458" />
   <!-- A-Frame 1.8.0 now lives inside this project (vendor/), so the gallery does not
        depend on anyone else's server to open. room.js draws the architecture. -->
-  <script defer src="./loader.js?v=202611281026"></script>
+  <script defer src="./loader.js?v=202611291458"></script>
   <script defer src="./vendor/aframe-v1.8.0.min.js"></script>
-  <script defer src="./site.js?v=202611281026"></script>
-  <script defer src="./data/exhibition.js?v=202611281026"></script>
-  <script defer src="./room.js?v=202611281026"></script>
-  <script defer src="./qr.js?v=202611281026"></script>
-  <script defer src="./placards.js?v=202611281026"></script>
-  <script defer src="./statement.js?v=202611281026"></script>
-  <script defer src="./rotunda.js?v=202611281026"></script>
-  <script defer src="./gallery.js?v=202611281026"></script>
-  <script defer src="./vendor/postfx.bundle.js?v=202611281026"></script>
-  <script defer src="./fx.js?v=202611281026"></script>
+  <script defer src="./site.js?v=202611291458"></script>
+  <script defer src="./data/exhibition.js?v=202611291458"></script>
+  <script defer src="./room.js?v=202611291458"></script>
+  <script defer src="./qr.js?v=202611291458"></script>
+  <script defer src="./placards.js?v=202611291458"></script>
+  <script defer src="./statement.js?v=202611291458"></script>
+  <script defer src="./rotunda.js?v=202611291458"></script>
+  <script defer src="./gallery.js?v=202611291458"></script>
+  <script defer src="./vendor/postfx.bundle.js?v=202611291458"></script>
+  <script defer src="./fx.js?v=202611291458"></script>
 </head>
 <body>
   <div id="loader" role="status" aria-live="polite" aria-label="Loading the gallery">
@@ -136,11 +136,24 @@
 
       <!-- THE VISITOR. Starts near the entrance, eye height 1.6 m, looking down the room.
            room-bounds keeps them inside the walls. -->
-      <a-entity id="viewer" camera="active: true; near: 0.1; far: 700" position="0 1.6 17.4"
-                wasd-controls="acceleration: 28"
-                room-bounds
-                cursor="rayOrigin: mouse"
-                raycaster="objects: .clickable; far: 30">
+      <!-- #rig is what moves you around inside a headset (see vr.js); on a screen it simply stays at the origin and the
+           camera below does all the walking. The two hand entities are the Quest/WebXR controllers: a pointer beam that
+           clicks things with the trigger. They are hidden until a headset is put on. -->
+      <a-entity id="rig" vr-locomotion>
+        <a-entity id="viewer" camera="active: true; near: 0.1; far: 700" position="0 1.6 17.4"
+                  wasd-controls="acceleration: 28"
+                  room-bounds
+                  cursor="rayOrigin: mouse"
+                  raycaster="objects: .clickable; far: 30">
+        </a-entity>
+        <a-entity id="hand-left" data-vr-hand laser-controls="hand: left; model: false"
+                  raycaster="objects: .clickable; far: 30; lineColor: #e4ca85; lineOpacity: 0.7" visible="false">
+          <a-sphere radius="0.018" material="color: #e4ca85; shader: flat"></a-sphere>
+        </a-entity>
+        <a-entity id="hand-right" data-vr-hand laser-controls="hand: right; model: false"
+                  raycaster="objects: .clickable; far: 30; lineColor: #e4ca85; lineOpacity: 0.7" visible="false">
+          <a-sphere radius="0.018" material="color: #e4ca85; shader: flat"></a-sphere>
+        </a-entity>
       </a-entity>
     </a-scene>
   </main>
@@ -162,10 +175,11 @@
     <p id="support-notice" class="support-notice">Support link coming soon.</p>
   </section>
 
-  <script defer src="./player.js?v=202611281026"></script>
-  <script defer src="./app.js?v=202611281026"></script>
-  <script defer src="./controls.js?v=202611281026"></script>
-  <script defer src="./fullscreen-ui.js?v=202611281026"></script>
-  <script defer src="./daynight.js?v=202611281026"></script>
+  <script defer src="./player.js?v=202611291458"></script>
+  <script defer src="./app.js?v=202611291458"></script>
+  <script defer src="./controls.js?v=202611291458"></script>
+  <script defer src="./vr.js?v=202611291458"></script>
+  <script defer src="./fullscreen-ui.js?v=202611291458"></script>
+  <script defer src="./daynight.js?v=202611291458"></script>
 </body>
 </html>

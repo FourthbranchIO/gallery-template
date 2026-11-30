@@ -158,6 +158,12 @@ If your host has a cache (many do), clear it after uploading.
 
 ---
 
+## Visiting in a VR headset
+
+The gallery works in a Meta Quest or any other WebXR headset: open the page in the headset's browser and press the headset button. **Left thumbstick** walks, **right thumbstick** turns, and the **trigger** clicks what the controller's beam points at. The walls still stop you. (The code for this is `vr.js`; you shouldn't need to touch it.)
+
+---
+
 ## Handy extras
 
 Add these to the end of the page address to try them out:
